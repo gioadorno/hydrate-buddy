@@ -1,0 +1,15 @@
+{
+  "name": "hydrate-buddy",
+  "productName": "Hydrate Buddy",
+  "version": "1.0.0",
+  "description": "A desktop buddy that reminds you to drink water and stand up.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "toggle": "electron . --toggle"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1"
+  }
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Hydrate Buddy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="idle">
+    <!-- hover controls -->
+    <div class="controls">
+      <button id="btn-lock" class="ctl" title="Lock position">
+        <svg class="i-unlocked" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7"/></svg>
+        <svg class="i-locked" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>
+      </button>
+      <button id="btn-menu" class="ctl" title="Menu">⋯</button>
+      <button id="btn-hide" class="ctl" title="Hide (bring back with Super+Alt+B)">✕</button>
+    </div>
+    <div class="move-hint">✥ Drag me anywhere · then lock 🔒</div>
+
+    <!-- speech bubble -->
+    <div id="bubble" class="bubble">
+      <div id="bubble-text">Hi! I'll keep you hydrated.</div>
+      <div id="bubble-actions" class="actions">
+        <button id="btn-done" class="primary">Done ✓</button>
+        <button id="btn-snooze">5 min</button>
+      </div>
+    </div>
+
+    <!-- the buddy -->
+    <div id="stage">
+      <div class="aura"></div>
+      <div class="chevrons"><span>︿</span><span>︿</span><span>︿</span></div>
+      <svg id="buddy" viewBox="0 0 200 210" aria-label="Hydrate Buddy">
+        <defs>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e0f7ff" stop-opacity=".55" />
+            <stop offset="1" stop-color="#7dd3fc" stop-opacity=".25" />
+          </linearGradient>
+          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#38bdf8" />
+            <stop offset="1" stop-color="#4f46e5" />
+          </linearGradient>
+          <linearGradient id="water2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7dd3fc" />
+            <stop offset="1" stop-color="#6366f1" />
+          </linearGradient>
+          <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".95" />
+            <stop offset=".5" stop-color="#a5f3fc" stop-opacity=".6" />
+            <stop offset="1" stop-color="#818cf8" stop-opacity=".9" />
+          </linearGradient>
+          <clipPath id="dropClip">
+            <path d="M100 14 C118 46 164 84 164 126 A64 64 0 1 1 36 126 C36 84 82 46 100 14Z" />
+          </clipPath>
+        </defs>
+
+        <ellipse class="shadow" cx="100" cy="202" rx="46" ry="6" />
+
+        <g class="body">
+          <!-- feet -->
+          <g class="feet">
+            <ellipse class="foot l" cx="78" cy="190" rx="13" ry="7" />
+            <ellipse class="foot r" cx="122" cy="190" rx="13" ry="7" />
+          </g>
+          <!-- arms -->
+          <g class="arm l"><path d="M42 136 q-16 4 -22 14" /></g>
+          <g class="arm r"><path d="M158 136 q16 4 22 14" /></g>
+
+          <!-- glass + water -->
+          <path class="glass" d="M100 14 C118 46 164 84 164 126 A64 64 0 1 1 36 126 C36 84 82 46 100 14Z" />
+          <g clip-path="url(#dropClip)">
+            <g id="water-level">
+              <g class="wave back">
+                <path d="M0 0 Q25 -8 50 0 T100 0 T150 0 T200 0 T250 0 T300 0 T350 0 T400 0 V200 H0Z" fill="url(#water2)" opacity=".55" />
+              </g>
+              <g class="wave front">
+                <path d="M0 4 Q25 -4 50 4 T100 4 T150 4 T200 4 T250 4 T300 4 T350 4 T400 4 V200 H0Z" fill="url(#water)" opacity=".9" />
+              </g>
+              <circle class="bubble-dot b1" cx="70" cy="60" r="3" />
+              <circle class="bubble-dot b2" cx="120" cy="70" r="2" />
+              <circle class="bubble-dot b3" cx="95" cy="80" r="2.5" />
+            </g>
+          </g>
+          <path class="rim" d="M100 14 C118 46 164 84 164 126 A64 64 0 1 1 36 126 C36 84 82 46 100 14Z" />
+          <path class="shine" d="M66 92 C70 74 80 60 88 50" />
+          <circle class="shine-dot" cx="62" cy="108" r="4" />
+
+          <!-- face -->
+          <g class="face">
+            <g class="eyes">
+              <g class="eye l">
+                <ellipse class="white" cx="78" cy="122" rx="12" ry="14" />
+                <g class="pupil"><circle cx="78" cy="124" r="7" /><circle class="glint" cx="81" cy="120" r="2.4" /></g>
+                <path class="happy" d="M68 124 Q78 112 88 124" />
+              </g>
+              <g class="eye r">
+                <ellipse class="white" cx="122" cy="122" rx="12" ry="14" />
+                <g class="pupil"><circle cx="122" cy="124" r="7" /><circle class="glint" cx="125" cy="120" r="2.4" /></g>
+                <path class="happy" d="M112 124 Q122 112 132 124" />
+              </g>
+            </g>
+            <ellipse class="cheek l" cx="64" cy="142" rx="8" ry="5" />
+            <ellipse class="cheek r" cx="136" cy="142" rx="8" ry="5" />
+            <path class="mouth smile" d="M90 146 Q100 156 110 146" />
+            <path class="mouth open" d="M88 144 Q100 166 112 144 Z" />
+            <ellipse class="mouth oh" cx="100" cy="150" rx="5" ry="6" />
+            <path class="mouth flat" d="M92 150 Q100 146 108 150" />
+          </g>
+          <!-- sweat drop -->
+          <path class="sweat" d="M152 92 C156 100 160 104 160 108 A8 8 0 1 1 144 108 C144 104 148 100 152 92Z" />
+        </g>
+      </svg>
+      <div id="sparkles"></div>
+    </div>
+
+    <!-- status pill -->
+    <div class="pill" id="pill">
+      <div class="row water">
+        <span class="ico">💧</span>
+        <div class="bar"><i id="water-bar"></i></div>
+        <span class="time" id="water-time">30m</span>
+      </div>
+      <div class="row stand">
+        <span class="ico">🧍</span>
+        <div class="bar"><i id="stand-bar"></i></div>
+        <span class="time" id="stand-time">60m</span>
+      </div>
+      <div class="counts" id="counts">0/8 glasses · 0 stands</div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
